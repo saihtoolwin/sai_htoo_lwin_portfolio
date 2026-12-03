@@ -39,7 +39,8 @@ onMounted(() => {
       <div class="w-full flex justify-center mb-10">
         <ul
           class="flex   backdrop-blur-md text-black dark:text-white dark:bg-gray-700/40 rounded-3xl border border-gray-700/30 ">
-          <li v-for="tab in tabs" :key="tab" @click="activeTab = tab"
+          <li v-for="tab in tabs" :key="tab" @click="activeTab = tab" @keydown.enter.space.prevent="activeTab = tab"
+            role="tab" tabindex="0" :aria-selected="activeTab === tab"
             class="relative cursor-pointer select-none px-4 py-2 text-md font-medium rounded-2xl  transition-all duration-300"
             :class="[
               activeTab === tab
@@ -57,7 +58,7 @@ onMounted(() => {
         class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:mx-auto md:gap-5 gap-y-3  ">
         <!-- Card 1 -->
         <div
-          class="h-full flex flex-col px-4 py-2 rounded-xl overflow-hidden border dark:border-gray-700/50 border-gray-300 transform hover:scale-105 transition duration-300 motion-reduce:transform-none">
+          class="spotlight h-full flex flex-col px-4 py-2 rounded-xl overflow-hidden border dark:border-gray-700/50 border-gray-300 transform hover:scale-105 transition duration-300 motion-reduce:transform-none">
 
           <!-- Top content -->
           <div class=" flex-grow mb-2">
@@ -98,7 +99,7 @@ onMounted(() => {
 
         <!-- Card 2 -->
         <div
-          class="h-full flex flex-col px-4 py-2 rounded-xl overflow-hidden border dark:border-gray-700/50 border-gray-300 transform hover:scale-105 transition duration-300 motion-reduce:transform-none">
+          class="spotlight h-full flex flex-col px-4 py-2 rounded-xl overflow-hidden border dark:border-gray-700/50 border-gray-300 transform hover:scale-105 transition duration-300 motion-reduce:transform-none">
 
           <!-- Top content -->
           <div class=" flex-grow mb-2">
@@ -133,7 +134,7 @@ onMounted(() => {
 
         <!-- Card 3 -->
         <div
-          class="h-full flex flex-col px-4 py-2 rounded-xl overflow-hidden border dark:border-gray-700/50 border-gray-300 transform hover:scale-105 transition duration-300 motion-reduce:transform-none">
+          class="spotlight h-full flex flex-col px-4 py-2 rounded-xl overflow-hidden border dark:border-gray-700/50 border-gray-300 transform hover:scale-105 transition duration-300 motion-reduce:transform-none">
 
           <!-- Top content -->
           <div class=" flex-grow mb-2">
@@ -170,7 +171,7 @@ onMounted(() => {
 
         <!-- Card 4 -->
         <div
-          class="h-full flex flex-col px-4 py-2 rounded-xl overflow-hidden border dark:border-gray-700/50 border-gray-300 transform hover:scale-105 transition duration-300 motion-reduce:transform-none">
+          class="spotlight h-full flex flex-col px-4 py-2 rounded-xl overflow-hidden border dark:border-gray-700/50 border-gray-300 transform hover:scale-105 transition duration-300 motion-reduce:transform-none">
 
           <!-- Top content -->
           <div class=" flex-grow mb-2">
@@ -203,6 +204,14 @@ onMounted(() => {
           </div>
         </div>
 
+      </div>
+      <div v-else-if="activeTab == 'Mobile'"
+        class="flex flex-col items-center justify-center text-center py-12 px-4 rounded-xl border border-dashed border-gray-300 dark:border-gray-700/60">
+        <i class="fa-solid fa-mobile-screen-button text-3xl text-gray-500 dark:text-gray-400 mb-3"></i>
+        <p class="font-semibold text-black dark:text-white">Flutter apps in progress</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1 max-w-sm">
+          Mobile case studies are on the way. Meanwhile, check my GitHub for the latest Flutter work.
+        </p>
       </div>
       <div class="flex justify-end mt-4 ">
         <a href="https://github.com/saihtoolwin?tab=repositories" target="_blank">

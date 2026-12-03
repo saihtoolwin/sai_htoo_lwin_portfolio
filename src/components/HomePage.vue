@@ -34,9 +34,21 @@
       </h1>
 
       <!-- Subtitle -->
-      <p ref="subtitle" class="mt-2 text-lg md:text-md text-gray-600 dark:text-white">
-        Web & Mobile Developer
+      <p ref="subtitle" class="mt-2 text-lg text-gray-600 dark:text-white min-h-[1.75rem]" aria-live="polite">
+        <span>{{ typedRole }}</span><span class="caret" aria-hidden="true">|</span>
       </p>
+
+      <!-- Live status: local time + availability -->
+      <div class="mt-4 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-3 py-1.5 rounded-full text-xs sm:text-sm
+        border border-gray-300 dark:border-gray-700/60 bg-white/60 dark:bg-gray-800/50 text-gray-700 dark:text-gray-300">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+        </span>
+        <span>Open to work</span>
+        <span class="opacity-40">•</span>
+        <span><i class="fa-solid fa-location-dot mr-1"></i>Bangkok {{ localTime }}</span>
+      </div>
 
 
 
@@ -49,10 +61,10 @@
         </p>
       </div>
       <!-- Experience & Projects -->
-      <div ref="cards"  class="flex gap-8 mt-16 mb-10 text-gray-700 dark:text-white">
+      <div ref="cards"  class="flex flex-wrap justify-center gap-4 sm:gap-8 mt-10 sm:mt-16 mb-6 sm:mb-10 text-gray-700 dark:text-white">
 
         <!-- Experience Card -->
-        <div class="flex flex-col items-center min-w-[140px] px-4 py-5 rounded-xl border 
+        <div class="flex flex-col items-center min-w-[130px] sm:min-w-[140px] px-4 py-5 rounded-xl border 
                 border-gray-300 dark:border-gray-700/60 shadow-sm bg-white/5  dark:bg-gray-700/30">
           <i class="fa-solid fa-briefcase text-xl md:text-2xl"></i>
           <p class="text-sm md:text-base mt-1 font-medium">2+ Years</p>
@@ -60,7 +72,7 @@
         </div>
 
         <!-- Projects Card -->
-        <div  class="flex flex-col items-center min-w-[140px] px-4 py-5 rounded-xl border 
+        <div  class="flex flex-col items-center min-w-[130px] sm:min-w-[140px] px-4 py-5 rounded-xl border 
                 border-gray-300 dark:border-gray-700/60 shadow-sm bg-white/5 dark:bg-gray-700/30">
           <i class="fa-solid fa-folder-open text-xl md:text-2xl"></i>
           <p class="text-sm md:text-base mt-1 font-medium">10+ Projects</p>
@@ -70,16 +82,16 @@
       </div>
       <!-- Social Icons ALWAYS at bottom -->
       <div ref="socialIcons" class="mt-auto pt-10 flex gap-6 dark:text-white text-gray-900">
-        <a href="https://www.facebook.com/share/17n8BtFa32/?mibextid=wwXIfr" target="_blank">
+        <a href="https://www.facebook.com/share/17n8BtFa32/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
           <i class="fa-brands fa-square-facebook text-2xl hover-target"></i>
         </a>
-        <a href="https://www.instagram.com/saihtoolwin1562" target="_blank">
+        <a href="https://www.instagram.com/saihtoolwin1562" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
           <i class="fa-brands fa-instagram text-2xl hover-target"></i>
         </a>
-        <a href="https://www.linkedin.com/in/sai-htoo-lwin-05b7722b5/" target="_blank">
+        <a href="https://www.linkedin.com/in/sai-htoo-lwin-05b7722b5/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
           <i class="fa-brands fa-linkedin text-2xl hover-target"></i>
         </a>
-        <a href="https://github.com/saihtoolwin" target="_blank">
+        <a href="https://github.com/saihtoolwin" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
           <i class="fa-brands fa-github text-2xl hover-target"></i>
         </a>
       </div>
@@ -94,7 +106,7 @@
 </template>
 <script>
 import NavbarPage from '@/Layouts/NavbarPage.vue';
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, onBeforeUnmount } from 'vue';
 import gsap from 'gsap';
 
 export default {
@@ -109,12 +121,40 @@ export default {
     const cards = ref([]);
     const socialIcons = ref([]);
 
+    // Typing effect that cycles through roles
+    const roles = ['Web & Mobile Developer', 'Laravel · Vue · React', 'Flutter App Builder', 'Full-Stack Problem Solver'];
+    const typedRole = ref(roles[0]);
+    let typeTimer, clockTimer;
+
+    function startTyping() {
+      let roleIdx = 0, charIdx = roles[0].length, deleting = true;
+      const tick = () => {
+        const word = roles[roleIdx];
+        charIdx += deleting ? -1 : 1;
+        typedRole.value = word.slice(0, charIdx);
+        let delay = deleting ? 40 : 80;
+        if (!deleting && charIdx === word.length) { deleting = true; delay = 2200; }
+        else if (deleting && charIdx === 0) { deleting = false; roleIdx = (roleIdx + 1) % roles.length; delay = 300; }
+        typeTimer = setTimeout(tick, delay);
+      };
+      typeTimer = setTimeout(tick, 3000);
+    }
+
+    // Visitor sees the developer's local time, not their own
+    const localTime = ref('');
+    const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' });
+    const updateClock = () => { localTime.value = fmt.format(new Date()); };
+    updateClock();
+
     onMounted(() => {
+      clockTimer = setInterval(updateClock, 30000);
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) startTyping();
+
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
       // Animate Name
       tl.from(nameHeading.value, {
-        x: -200,
+        x: -60,
         opacity: 0,
         duration: 1,
       });
@@ -150,7 +190,14 @@ export default {
       }, "-=0.5");
     });
 
+    onBeforeUnmount(() => {
+      clearTimeout(typeTimer);
+      clearInterval(clockTimer);
+    });
+
     return {
+      typedRole,
+      localTime,
       nameHeading,
       subtitle,
       description,
@@ -163,6 +210,16 @@ export default {
 
 
 <style scoped>
+.caret {
+  margin-left: 2px;
+  color: #33FFCC;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
 .textShadow {
   color: #33FFCC;
   text-shadow: 0 0 5px #33FFCC, 0 0 20px #33FFCC, 0 0 20px #33FFCC,

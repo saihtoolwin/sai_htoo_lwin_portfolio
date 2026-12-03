@@ -164,7 +164,7 @@
                     <!-- <i class="fas fa-briefcase mr-3 text-blue-400"></i> -->
                     Experience
                 </h2>
-                <div class=" lg:max-h-[1000px] xl:max-h-[880px] overflow-x-scroll">
+                <div class=" lg:max-h-[1000px] xl:max-h-[880px] overflow-y-auto pr-1">
                     <ul class="relative  space-y-8 ">
                         <div class="absolute left-6 top-4 w-0.5 timeline-line" style="height: calc(100% - 80px)"></div>
                         <li class="relative pl-12">
@@ -175,7 +175,7 @@
                             </div>
                             <!-- Content Card -->
                             <div
-                                class="dark:bg-gray-700/40 cursor-pointer rounded-xl p-3 border cursor-p border-gray-200 dark:border-gray-600/40 hover:border-red-500 transition-all duration-300">
+                                class="spotlight dark:bg-gray-700/40 rounded-xl p-3 border cursor-p border-gray-200 dark:border-gray-600/40 hover:border-red-500 transition-all duration-300">
                                 <div class="flex justify-between items-start mb-2">
                                     <p
                                         class="text-red-500 dark:text-red-300 font-medium bg-red-500/10 px-3 py-1 rounded-full text-sm">
@@ -249,7 +249,7 @@
                             </div>
                             <!-- Content Card -->
                             <div
-                                class="dark:bg-gray-700/40 cursor-pointer rounded-xl p-3 border border-gray-200 dark:border-gray-600/40 hover:border-cyan-500 transition-all duration-300">
+                                class="spotlight dark:bg-gray-700/40 rounded-xl p-3 border border-gray-200 dark:border-gray-600/40 hover:border-cyan-500 transition-all duration-300">
                                 <div class="flex justify-between items-start mb-2">
                                     <p
                                         class="text-cyan-500 dark:text-cyan-300 font-medium bg-cyan-500/10 px-3 py-1 rounded-full text-sm">
@@ -304,7 +304,7 @@
                             </div>
                             <!-- Content Card -->
                             <div
-                                class="dark:bg-gray-700/40 cursor-pointer rounded-xl p-3 border border-gray-200 dark:border-gray-600/40 hover:border-blue-500 transition-all duration-300">
+                                class="spotlight dark:bg-gray-700/40 rounded-xl p-3 border border-gray-200 dark:border-gray-600/40 hover:border-blue-500 transition-all duration-300">
                                 <div class="flex justify-between items-start mb-2">
                                     <p
                                         class="text-blue-500 dark:text-blue-300 font-medium bg-blue-500/10 px-3 py-1 rounded-full text-sm">
@@ -359,7 +359,7 @@
                             </div>
                             <!-- Content Card -->
                             <div
-                                class="dark:bg-gray-700/40 cursor-pointer rounded-xl p-3 border border-gray-200 dark:border-gray-600/40 hover:border-green-500 transition-all duration-300">
+                                class="spotlight dark:bg-gray-700/40 rounded-xl p-3 border border-gray-200 dark:border-gray-600/40 hover:border-green-500 transition-all duration-300">
                                 <div class="flex justify-between items-start mb-2">
                                     <p
                                         class="text-green-500 dark:text-green-300 font-medium bg-green-500/10 px-3 py-1 rounded-full text-sm">
@@ -427,7 +427,7 @@ onMounted(() => {
         onEnter: () => {
             gsap.fromTo(
                 aboutSection.value,
-                { opacity: 0, x: -200 },
+                { opacity: 0, x: -60 },
                 {
                     opacity: 1,
                     x: 0,
@@ -444,7 +444,7 @@ onMounted(() => {
         onEnter: () => {
             gsap.fromTo(
                 experienceItems.value,
-                { opacity: 0, x: 200 },
+                { opacity: 0, x: 60 },
                 {
                     opacity: 1,
                     x: 0,
