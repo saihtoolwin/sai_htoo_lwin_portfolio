@@ -59,7 +59,7 @@ onMounted(() => {
 
 
 <template>
-  <div class="container mx-auto flex flex-col items-center justify-center py-16 px-6">
+  <div class="container mx-auto flex flex-col items-center justify-center py-16 px-4 sm:px-6">
 
     <!-- Header -->
     <div class="text-center mb-6 md:mb-12">
@@ -72,31 +72,36 @@ onMounted(() => {
     </div>
 
     <div ref="contactFrom"
-      class="grid md:grid-cols-2 gap-10 max-w-5xl w-full border border-gray-300 dark:bg-gray-800/50 dark:border-gray-700/50 backdrop-blur-sm rounded-2xl p-6 md:p-10 shadow-xl">
+      class="grid md:grid-cols-2 gap-8 md:gap-10 max-w-5xl w-full border border-gray-300 dark:bg-gray-800/50 dark:border-gray-700/50 backdrop-blur-sm rounded-2xl p-4 sm:p-6 md:p-10 shadow-xl">
 
       <!-- Left: Contact Info + Socials -->
       <div class="flex flex-col justify-between space-y-10">
         <div class="space-y-5">
           <div class="flex items-center space-x-4">
-            <i class="fa-solid fa-envelope dark:text-white text-md md:text-2xl"></i>
-            <span class="dark:text-gray-200 text-sm md:text-lg">saihtoolwin66@gmail.com</span>
+            <i class="fa-solid fa-envelope dark:text-white text-base md:text-2xl"></i>
+            <a href="mailto:saihtoolwin66@gmail.com" class="dark:text-gray-200 text-sm md:text-lg break-all hover:underline">saihtoolwin66@gmail.com</a>
+            <button type="button" @click="copyEmail" :aria-label="copied ? 'Email copied' : 'Copy email'"
+              class="shrink-0 text-xs px-2 py-1 rounded-md border border-gray-300 dark:border-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/60 transition">
+              <i :class="copied ? 'fa-solid fa-check text-green-500' : 'fa-regular fa-copy'"></i>
+              <span class="ml-1">{{ copied ? 'Copied' : 'Copy' }}</span>
+            </button>
           </div>
           <div class="flex items-center space-x-4">
-            <i class="fa-solid fa-phone dark:text-white text-md md:text-2xl"></i>
+            <i class="fa-solid fa-phone dark:text-white text-base md:text-2xl"></i>
             <span class="dark:text-gray-200 text-sm md:text-lg">+95 9 123 456 789</span>
           </div>
           <div class="flex items-center space-x-4">
-            <i class="fa-solid fa-location-dot dark:text-white text-md md:text-2xl"></i>
+            <i class="fa-solid fa-location-dot dark:text-white text-base md:text-2xl"></i>
             <span class="dark:text-gray-200 text-sm md:text-lg">Bangkok, Thailand</span>
           </div>
         </div>
 
         <!-- Social Icons -->
         <div class="flex space-x-6 dark:text-gray-300 text-2xl mt-6">
-          <a href="#" class="hover:text-sky-400 transition"><i class="fa-brands fa-github"></i></a>
-          <a href="#" class="hover:text-sky-400 transition"><i class="fa-brands fa-linkedin"></i></a>
-          <a href="#" class="hover:text-sky-400 transition"><i class="fa-brands fa-facebook"></i></a>
-          <a href="#" class="hover:text-sky-400 transition"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://github.com/saihtoolwin" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="hover:text-sky-400 transition"><i class="fa-brands fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/sai-htoo-lwin-05b7722b5/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-sky-400 transition"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="https://www.facebook.com/share/17n8BtFa32/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="hover:text-sky-400 transition"><i class="fa-brands fa-facebook"></i></a>
+          <a href="https://www.instagram.com/saihtoolwin1562" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="hover:text-sky-400 transition"><i class="fa-brands fa-instagram"></i></a>
         </div>
       </div>
 
@@ -140,11 +145,21 @@ export default {
     return {
       form: { name: "", email: "", message: "" },
       loading: false,
+      copied: false,
       success: "",
       error: "",
     };
   },
   methods: {
+    async copyEmail() {
+      try {
+        await navigator.clipboard.writeText("saihtoolwin66@gmail.com");
+        this.copied = true;
+        setTimeout(() => (this.copied = false), 2000);
+      } catch (e) {
+        window.location.href = "mailto:saihtoolwin66@gmail.com";
+      }
+    },
     async submitForm() {
       this.loading = true;
       this.success = "";
