@@ -1,9 +1,9 @@
 <template>
-  <div class="min-h-screen overflow-x-hidden pb-24 dark:bg-gradient-to-br dark:from-slate-900 dark:to-gray-900 bg-gray-50"
+  <div class="min-h-screen overflow-x-hidden pb-24 bg-page"
     @mousemove="trackSpotlight">
     <section id="home"><HomePage class="mb-16"></HomePage></section>
     <section id="about"><AboutPage class="relative"></AboutPage></section>
-    <section id="projects"><ProjectPage></ProjectPage></section>
+    <section id="projects" class="bg-alt mt-10 pt-px pb-10"><ProjectPage></ProjectPage></section>
     <section id="contact"><ContactPage></ContactPage></section>
     <SectionDock></SectionDock>
   </div>
@@ -42,7 +42,7 @@ html {
   scroll-behavior: smooth;
 }
 body {
-  @apply font-apple;
+  @apply font-apple bg-page;
 }
 section[id] {
   scroll-margin-top: 1rem;
@@ -63,7 +63,7 @@ section[id] {
     z-index: -1;
     opacity: 0;
     transition: opacity 0.3s ease;
-    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(51, 255, 204, 0.12), transparent 70%);
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--primary) / 0.1), transparent 70%);
   }
   .spotlight:hover::before {
     opacity: 1;

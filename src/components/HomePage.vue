@@ -1,107 +1,61 @@
 <template>
-  <!-- <div class="container min-h-[65vh] md:min-h-[90vh] mx-auto px-4 py-3 grid grid-cols-1 lg:grid-cols-2 lg:gap-3"> -->
-  <div class="container min-h-[65vh] md:min-h-[90vh] mx-auto px-4 py-3 ">
-    <!-- Human cartoon coding (iframe) -->
-    <!-- <div class="w-full  hidden lg:flex items-center justify-center order-1 lg:order-2 ">
-       <iframe src="https://lottie.host/embed/9e839c39-2403-4ff3-9b98-98e7797475a8/3sk4cDu71b.json"
-        class="w-full md:aspet-[12/9] lg:aspect-[12/9] border-none lg:mb-28"></iframe> 
-    </div> -->
+  <div class="container mx-auto min-h-[100svh] flex flex-col px-4 sm:px-6 lg:px-10 py-3 md:py-5">
+    <NavbarPage></NavbarPage>
 
-    <!-- Personal introduction and social icons -->
-    <div class=" backdrop-blur-sm   border-gray-300 dark:border-gray-700/50 
-     rounded-2xl mt-3 text-center  px-6 
-     md:order-1 flex flex-col  items-center h-full">
-      <NavbarPage></NavbarPage>
-      <!-- Profile Image Wrapper -->
-      <div class="relative w-24 sm:w-28 md:w-32 lg:w-36 xl:w-40">
+    <div class="flex-1 grid content-center items-center gap-4 md:grid-cols-[auto_minmax(0,44rem)] md:justify-center md:gap-10 lg:gap-16 py-3">
+      <!-- Photo: zoomed in on phones, full picture on larger screens -->
+      <div class="overflow-hidden aspect-square md:aspect-[3/4] rounded-2xl md:rounded-3xl w-[clamp(5rem,17svh,9rem)] md:w-[min(30vw,46svh,24rem)]">
         <img src="../assets/profileImg/2026-08-08 13.58.46.jpg" alt="Sai Htoo Lwin"
-          class="w-full h-auto rounded-xl border-2  dark:border-gray-200 border-gray-400 object-cover shadow-[0_10px_40px_rgba(0,0,0,0.15)]" />
-
-        <!-- Active Green Dot -->
-        <span class="absolute bottom-0 right-0 transform translate-x-1/4 translate-y-1/4 
-           w-4 sm:w-5 md:w-6 h-4 sm:h-5 md:h-6 
-           bg-green-500 border-2 dark:border-gray-800 border-white rounded-full">
-        </span>
+          class="h-full w-full object-cover object-bottom scale-[1.8] origin-[60%_88%] md:scale-100" />
       </div>
 
-      <!-- Name -->
-      <h1   ref="nameHeading"
- class="mt-6 text-2xl sm:text-3xl md:text-4xl font-semibold 
-         bg-gradient-to-r from-gray-900 to-gray-600 
-         dark:text-white
-         bg-clip-text text-transparent">
-        Sai Htoo Lwin
-      </h1>
+      <!-- Introduction -->
+      <div class="min-w-0">
+        <h1 ref="nameHeading" class="font-semibold leading-none tracking-[-0.025em] text-gray-900 dark:text-white
+          text-4xl lg:text-5xl xl:text-[3.5rem]">
+          <span class="text-gray-500 dark:text-gray-400">Hi, I'm</span> Sai Htoo Lwin
+        </h1>
 
-      <!-- Subtitle -->
-      <p ref="subtitle" class="mt-2 text-lg text-gray-600 dark:text-white min-h-[1.75rem]" aria-live="polite">
-        <span>{{ typedRole }}</span><span class="caret" aria-hidden="true">|</span>
-      </p>
+        <p ref="subtitle" class="mt-2 md:mt-4 min-h-[1.75rem] text-xl md:text-2xl text-primary">
+          <span>{{ typedRole }}</span><span class="caret" aria-hidden="true">|</span>
+        </p>
 
-      <!-- Live status: local time + availability -->
-      <div class="mt-4 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-3 py-1.5 rounded-full text-xs sm:text-sm
-        border border-gray-300 dark:border-gray-700/60 bg-white/60 dark:bg-gray-800/50 text-gray-700 dark:text-gray-300">
-        <span class="relative flex h-2 w-2">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-        </span>
-        <span>Open to work</span>
-        <span class="opacity-40">•</span>
-        <span><i class="fa-solid fa-location-dot mr-1"></i>Bangkok {{ localTime }}</span>
-      </div>
-
-
-
-      <!-- Description -->
-      <div ref="description"  class="flex-grow mt-6 px-2">
-        <p class="max-w-xl mx-auto text-black dark:text-white 
-          text-base sm:text-lg md:text-md leading-relaxed">
+        <p ref="description" class="mt-2 md:mt-4 max-w-3xl text-pretty text-base lg:text-lg leading-relaxed text-gray-600 dark:text-gray-400">
           I love turning ideas into elegant, functional applications. I focus on clean design, smooth interactions, and
           building products that look great and perform even better across all platforms.
         </p>
-      </div>
-      <!-- Experience & Projects -->
-      <div ref="cards"  class="flex flex-wrap justify-center gap-4 sm:gap-8 mt-10 sm:mt-16 mb-6 sm:mb-10 text-gray-700 dark:text-white">
 
-        <!-- Experience Card -->
-        <div class="flex flex-col items-center min-w-[130px] sm:min-w-[140px] px-4 py-5 rounded-xl border 
-                border-gray-300 dark:border-gray-700/60 shadow-sm bg-white/5  dark:bg-gray-700/30">
-          <i class="fa-solid fa-briefcase text-xl md:text-2xl"></i>
-          <p class="text-sm md:text-base mt-1 font-medium">2+ Years</p>
-          <p class="text-xs opacity-70">Experience</p>
+        <!-- Buttons and social links -->
+        <div ref="actions" class="mt-5 md:mt-7 flex flex-wrap items-center gap-3">
+          <a href="#projects" class="h-12 px-5 lg:px-6 inline-flex items-center rounded-xl font-semibold bg-primary text-on-primary hover:bg-primary/90 transition-colors">
+            See my projects
+          </a>
+          <a href="#contact" class="h-12 px-5 lg:px-6 inline-flex items-center rounded-xl font-semibold border border-line text-gray-900 dark:text-white hover:bg-card transition-colors">
+            Contact me
+          </a>
+          <div class="flex gap-6 lg:ml-3 py-1 text-2xl text-gray-900 dark:text-white">
+            <a v-for="s in socials" :key="s.name" :href="s.url" target="_blank" rel="noopener noreferrer"
+              :aria-label="s.name" class="hover:text-primary transition-colors">
+              <i :class="s.icon"></i>
+            </a>
+          </div>
         </div>
 
-        <!-- Projects Card -->
-        <div  class="flex flex-col items-center min-w-[130px] sm:min-w-[140px] px-4 py-5 rounded-xl border 
-                border-gray-300 dark:border-gray-700/60 shadow-sm bg-white/5 dark:bg-gray-700/30">
-          <i class="fa-solid fa-folder-open text-xl md:text-2xl"></i>
-          <p class="text-sm md:text-base mt-1 font-medium">10+ Projects</p>
-          <p class="text-xs opacity-70">Completed</p>
-        </div>
-
+        <!-- Availability, experience, projects, tools -->
+        <dl ref="facts" class="mt-4 md:mt-8 pt-4 md:pt-6 border-t border-line flex flex-wrap lg:justify-between gap-x-5 sm:gap-x-8 gap-y-3">
+          <div class="flex flex-col-reverse">
+            <dt class="text-sm text-gray-600 dark:text-gray-400">Bangkok {{ localTime }}</dt>
+            <dd class="flex items-center gap-2 font-semibold lg:text-lg text-gray-900 dark:text-white">
+              <span class="h-2 w-2 rounded-full bg-green-500 shrink-0"></span>Open to work
+            </dd>
+          </div>
+          <div v-for="f in factList" :key="f.label" class="flex flex-col-reverse" :class="f.wide && 'hidden xl:flex'">
+            <dt class="text-sm text-gray-600 dark:text-gray-400">{{ f.label }}</dt>
+            <dd class="font-semibold lg:text-lg text-gray-900 dark:text-white">{{ f.value }}</dd>
+          </div>
+        </dl>
       </div>
-      <!-- Social Icons ALWAYS at bottom -->
-      <div ref="socialIcons" class="mt-auto pt-10 flex gap-6 dark:text-white text-gray-900">
-        <a href="https://www.facebook.com/share/17n8BtFa32/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-          <i class="fa-brands fa-square-facebook text-2xl hover-target"></i>
-        </a>
-        <a href="https://www.instagram.com/saihtoolwin1562" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-          <i class="fa-brands fa-instagram text-2xl hover-target"></i>
-        </a>
-        <a href="https://www.linkedin.com/in/sai-htoo-lwin-05b7722b5/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-          <i class="fa-brands fa-linkedin text-2xl hover-target"></i>
-        </a>
-        <a href="https://github.com/saihtoolwin" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-          <i class="fa-brands fa-github text-2xl hover-target"></i>
-        </a>
-      </div>
-
-
-
     </div>
-
-
-
   </div>
 </template>
 <script>
@@ -118,8 +72,20 @@ export default {
     const nameHeading = ref(null);
     const subtitle = ref(null);
     const description = ref(null);
-    const cards = ref([]);
-    const socialIcons = ref([]);
+    const actions = ref(null);
+    const facts = ref(null);
+
+    const socials = [
+      { name: 'GitHub', icon: 'fa-brands fa-github', url: 'https://github.com/saihtoolwin' },
+      { name: 'LinkedIn', icon: 'fa-brands fa-linkedin', url: 'https://www.linkedin.com/in/sai-htoo-lwin-05b7722b5/' },
+      { name: 'Instagram', icon: 'fa-brands fa-instagram', url: 'https://www.instagram.com/saihtoolwin1562' },
+      { name: 'Facebook', icon: 'fa-brands fa-square-facebook', url: 'https://www.facebook.com/share/17n8BtFa32/?mibextid=wwXIfr' },
+    ];
+    const factList = [
+      { value: '2+ years', label: 'Experience' },
+      { value: '10+ projects', label: 'Completed' },
+      { value: 'Laravel, Vue, React, Flutter', label: 'Main tools', wide: true },
+    ];
 
     // Typing effect that cycles through roles
     const roles = ['Web & Mobile Developer', 'Laravel · Vue · React', 'Flutter App Builder', 'Full-Stack Problem Solver'];
@@ -150,44 +116,14 @@ export default {
       clockTimer = setInterval(updateClock, 30000);
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) startTyping();
 
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-
-      // Animate Name
-      tl.from(nameHeading.value, {
-        x: -60,
+      // Text appears line by line
+      gsap.from([nameHeading.value, subtitle.value, description.value, actions.value, facts.value], {
+        y: 20,
         opacity: 0,
-        duration: 1,
+        duration: 0.7,
+        stagger: 0.12,
+        ease: 'power3.out',
       });
-
-      // Animate Subtitle
-      tl.from(subtitle.value, {
-        y: 20,
-        opacity: 0,
-        duration: 0.8,
-      }, "-=0.5"); // overlap with previous animation
-
-      // Animate Description
-      tl.from(description.value, {
-        y: 20,
-        opacity: 0,
-        duration: 0.8,
-      }, "-=0.4");
-
-      // Animate Experience & Projects cards
-      tl.from(cards.value, {
-        y: 20,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.2
-      }, "-=0.6");
-
-      // Animate Social Icons
-      tl.from(socialIcons.value, {
-        y: 10,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.1
-      }, "-=0.5");
     });
 
     onBeforeUnmount(() => {
@@ -201,8 +137,10 @@ export default {
       nameHeading,
       subtitle,
       description,
-      cards,
-      socialIcons
+      actions,
+      facts,
+      socials,
+      factList
     };
   }
 }
@@ -212,29 +150,11 @@ export default {
 <style scoped>
 .caret {
   margin-left: 2px;
-  color: #33FFCC;
+  color: rgb(var(--primary));
   animation: blink 1s steps(1) infinite;
 }
 
 @keyframes blink {
   50% { opacity: 0; }
-}
-
-.textShadow {
-  color: #33FFCC;
-  text-shadow: 0 0 5px #33FFCC, 0 0 20px #33FFCC, 0 0 20px #33FFCC,
-    0 0 50px #33FFCC;
-}
-
-.hover-target {
-  cursor: pointer;
-  transition: color 0.5s ease, text-shadow 0.5s ease, transform 0.3s ease;
-}
-
-.hover-target:hover {
-  color: #33FFCC;
-  text-shadow: 0 0 5px #33FFCC, 0 0 20px #33FFCC, 0 0 20px #33FFCC,
-    0 0 50px #33FFCC;
-  transform: scale(1.1);
 }
 </style>

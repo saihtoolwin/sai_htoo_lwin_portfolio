@@ -1,7 +1,7 @@
 <template>
   <!-- Thin reading-progress bar at the very top -->
   <div class="fixed top-0 left-0 right-0 h-[3px] z-50 pointer-events-none">
-    <div class="h-full bg-gradient-to-r from-sky-500 via-secondary to-sky-500 origin-left transition-transform duration-150"
+    <div class="h-full bg-primary origin-left transition-transform duration-150"
       :style="{ transform: `scaleX(${progress})` }"></div>
   </div>
 
@@ -9,14 +9,14 @@
   <nav aria-label="Sections"
     class="fixed z-50 bottom-4 left-1/2 -translate-x-1/2 transition-all duration-500"
     :class="visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6 pointer-events-none'">
-    <ul class="flex items-center gap-1 p-1.5 rounded-full border border-gray-300 dark:border-gray-700/60
-      bg-white/80 dark:bg-gray-900/70 backdrop-blur-md shadow-lg">
+    <ul class="flex items-center gap-1 p-1.5 rounded-full border border-line
+      bg-card/80 backdrop-blur-md shadow-lg">
       <li v-for="s in sections" :key="s.id">
         <a :href="`#${s.id}`" @click.prevent="go(s.id)" :aria-label="s.label"
           :aria-current="active === s.id ? 'true' : null"
           class="flex items-center gap-2 h-10 px-3 sm:px-4 rounded-full text-sm font-medium transition-all duration-300"
           :class="active === s.id
-            ? 'bg-gray-900 text-white dark:bg-white dark:text-gray-900'
+            ? 'bg-primary text-on-primary'
             : 'text-gray-600 hover:text-black hover:bg-gray-200/70 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-700/50'">
           <i :class="s.icon"></i>
           <span class="hidden sm:inline">{{ s.label }}</span>

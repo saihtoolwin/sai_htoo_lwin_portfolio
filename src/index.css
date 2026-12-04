@@ -3,3 +3,25 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Theme colors (R G B). Change a color here and the whole site follows. */
+@layer base {
+  :root {
+    --page: 255 255 255;
+    --alt: 250 250 250;
+    --card: 247 247 248;
+    --inset: 255 255 255;
+    --line: 228 228 231;
+    --primary: 180 83 9;
+    --on-primary: 255 255 255;
+  }
+
+  .dark {
+    --page: 14 14 16;
+    --alt: 19 19 22;
+    --card: 24 24 27;
+    --inset: 32 32 36;
+    --line: 44 44 49;
+    --primary: 255 178 36;
+    --on-primary: 24 24 27;
+  }
+}
