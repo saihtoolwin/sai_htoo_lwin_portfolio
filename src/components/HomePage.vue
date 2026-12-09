@@ -4,7 +4,7 @@
 
     <div class="flex-1 grid content-center items-center gap-4 md:grid-cols-[auto_minmax(0,44rem)] md:justify-center md:gap-10 lg:gap-16 py-3">
       <!-- Photo: zoomed in on phones, full picture on larger screens -->
-      <div class="overflow-hidden aspect-square md:aspect-[3/4] rounded-2xl md:rounded-3xl w-[clamp(5rem,17svh,9rem)] md:w-[min(30vw,46svh,24rem)]">
+      <div class="justify-self-center md:justify-self-auto overflow-hidden aspect-square md:aspect-[3/4] rounded-2xl md:rounded-3xl w-[clamp(5rem,17svh,9rem)] md:w-[min(30vw,46svh,24rem)]">
         <img src="../assets/profileImg/2026-08-08 13.58.46.jpg" alt="Sai Htoo Lwin"
           class="h-full w-full object-cover object-bottom scale-[1.8] origin-[60%_88%] md:scale-100" />
       </div>
